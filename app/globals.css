@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------
+   Tokens de color. Valores en RGB sin envolver para poder usar
+   `rgb(var(--x) / <alpha-value>)` desde Tailwind.
+   Dark es el tema por defecto; `data-theme="light"` lo invierte.
+   --------------------------------------------------------------- */
+:root,
+:root[data-theme="dark"] {
+  --bg: 11 15 20; /* #0B0F14 */
+  --surface: 19 26 34; /* #131A22 */
+  --surface-2: 26 35 46; /* #1A232E */
+  --line: 34 46 59; /* #222E3B */
+  --fg: 230 237 243;
+  --muted: 139 154 171;
+  --faint: 95 110 127;
+  --buy: 16 185 129; /* #10B981 */
+  --sell: 244 63 94; /* #F43F5E */
+}
+
+:root[data-theme="light"] {
+  --bg: 247 249 251;
+  --surface: 255 255 255;
+  --surface-2: 241 245 249;
+  --line: 226 232 240;
+  --fg: 11 15 20;
+  --muted: 86 101 122;
+  --faint: 122 138 158;
+  --buy: 4 120 87; /* verde más oscuro: contraste AA sobre blanco */
+  --sell: 190 24 60;
+}
+
+html {
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Los precios nunca deben "bailar" al refrescar. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Focus visible consistente en todo el sitio (accesibilidad). */
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--buy));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Oculta las flechas de los <input type=number> de la calculadora. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 4rem,
+    black calc(100% - 4rem),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 4rem,
+    black calc(100% - 4rem),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
